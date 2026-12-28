@@ -270,6 +270,10 @@
       .kueche-item.done { display: none !important; }
     }
   </style>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
@@ -923,7 +927,11 @@ function druckKueche() {
   const m2 = orders.filter(o=>o.menu==='menu2');
   const renderList = (list,title) => list.length===0?'':
     `<div style="margin-bottom:20px;"><h2 style="font-size:14pt;font-weight:bold;border-bottom:1px solid #000;padding-bottom:4px;margin-bottom:10px;">${title} (${list.length})</h2>${list.map((o,i)=>`<div style="display:flex;gap:12px;padding:6px 0;border-bottom:1px solid #ccc;font-size:10pt;"><span style="min-width:20px;font-weight:bold;">${i+1}.</span><span style="flex:1;">${o.name}${o.anzahl>1?' ×'+o.anzahl:''}${o.getraenk?' + '+o.getraenk:''}${o.zeitslot_uhrzeit?' · ⏰ '+o.zeitslot_uhrzeit:''}${o.notiz?' · '+o.notiz.split('|')[0].trim():''}</span><span style="font-size:8pt;color:#666;">${o.zahlung==='online'?'💳':'💵'}</span></div>`).join('')}</div>`;
-  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"/><title>Küche ${datum}</title><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;padding:20px;color:#000;background:#fff}@media print{body{padding:8px}}</style></head><body><h1 style="font-size:16pt;margin-bottom:4px;">🚚 Indernational – Küchenliste</h1><p style="font-size:11pt;margin-bottom:20px;color:#666;">${dateStr} · ${orders.length} offen</p>${renderList(m1,'🥩 Menü 1')}${renderList(m2,'🥗 Menü 2')}<p style="margin-top:20px;font-size:8pt;color:#999;">Gedruckt: ${new Date().toLocaleString('de-DE')}</p></body></html>`;
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"/><title>Küche ${datum}</title><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;padding:20px;color:#000;background:#fff}@media print{body{padding:8px}}</style>  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head><body><h1 style="font-size:16pt;margin-bottom:4px;">🚚 Indernational – Küchenliste</h1><p style="font-size:11pt;margin-bottom:20px;color:#666;">${dateStr} · ${orders.length} offen</p>${renderList(m1,'🥩 Menü 1')}${renderList(m2,'🥗 Menü 2')}<p style="margin-top:20px;font-size:8pt;color:#999;">Gedruckt: ${new Date().toLocaleString('de-DE')}</p></body></html>`;
   const win = window.open('','_blank','width=800,height=600');
   win.document.write(html); win.document.close(); win.focus(); setTimeout(()=>win.print(),500);
 }
